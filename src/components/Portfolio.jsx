@@ -28,6 +28,19 @@ const Portfolio = () => {
         { id: 2, period: "2020-2023", title: "GCE Advanced Level", institution: "Nagoda Royal College", icon: <Award />, details: ["Completed Advanced Level studies in Technology stream", "SFT - A", "ICT - A", "ET - B", "District Rank - 32"] },
         { id: 3, period: "2023-2024", title: "Advanced Diploma in Web Development", institution: "IJSE", icon: <Code />, details: ["Comprehensive web development program", "Full-stack development training", "Industry-focused curriculum", "Practical project experience"] },
         { id: 4, period: "2025-Present", title: "AutoCAD and Revit Course", institution: "Dream Cad Academy", icon: <Calendar />, details: ["6-month full architecture course", "Focus on AutoCAD, Revit, and civil architecture", "Currently in progress"] }
+        {
+    id: 5,
+    period: "2025-2029",
+    title: "Bachelor of Engineering Technology (Hons)",
+    institution: "University of Colombo",
+    icon: <GraduationCap />,
+    details: [
+        "Department of Instrumentation and Automation Technology",
+        "Faculty of Technology",
+        "Currently pursuing undergraduate studies",
+        "Focus on Instrumentation, Automation, Control Systems, and Industrial Technologies"
+    ]
+}
     ];
 
     const projects = [
