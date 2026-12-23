@@ -1,0 +1,93 @@
+# Development progress
+
+## Phase 00
+
+Completed the read-only audit, desktop and mobile inspection, content inventory and migration recommendation.
+
+## Phase 01
+
+Moved the root application to Next.js App Router with strict TypeScript and Tailwind. Preserved public portrait and icon URLs, section anchors and the six Behance gallery URLs. Replaced the continuous canvas with a static background and preserved the lightweight role rotation. Added a browser email draft and retained the existing contact information. The original branch history and working tree baseline remain recorded in [the migration inventory](MIGRATION_BASELINE.md).
+
+The Crimson Circuit redesign, verified CV and project assets, actual contact API, dashboard and production release are scheduled separately.
+
+The development server served the portfolio on loopback. Browser checks at 1280 × 800 and 390 × 844 covered the five section IDs, six project cards, portrait, desktop project navigation, mobile menu and Escape handling, and labeled contact form. Neither viewport had page-level horizontal overflow. The production build generated the homepage as static HTML, and TypeScript, ESLint and three Node tests passed.
+
+## Phase 02
+
+Applied the Crimson Circuit palette and warm light theme to the existing portfolio. Added persistent theme switching, a PDK monogram, the floating header, reusable bento and button styles, accessible form treatments, and local fonts including Sinhala glyph support. Kept the five anchors, existing education and skills, project images and Behance URLs, contact draft, and original portrait.
+
+Checked both themes at 360 × 800, 390 × 844, 768 × 1024, 1024 × 768, 1366 × 768, 1440 × 900, and 1920 × 1080. Page-level horizontal overflow was zero in all 14 combinations. Verified theme persistence, keyboard activation, Escape and focus return, anchor focus, labeled input focus and project image loading. Recorded contrast ratios in the [design system](DESIGN_SYSTEM.md). Phase 03 covers the final cinematic hero.
+
+## Phase 03
+
+Built an engineering-focused hero with a transparent portrait, a session-based PDK entrance, kinetic typography, rotating interests, magnetic CTA highlights and an original ESP32-inspired engineering scene. The board supports pointer response and an exploded view. Mobile and low-capability layouts use the static board illustration. Existing links, typography, themes and other portfolio sections were preserved.
+
+ESLint, TypeScript, all three tests and the production build passed. The homepage is statically prerendered. Both themes were checked at the seven requested sizes, with zero page-level horizontal overflow and no CTA or scene-control overlap across the 14 combinations. At 1366 × 768 the CTA top stayed at 581 px and hero height at 771 px across an observed interest transition. Desktop WebGL, the mobile fallback, theme switching, keyboard focus, motion pause/resume, the intro's session behavior and both CTA anchor destinations were exercised in the local browser.
+
+The portrait derivative is 118,134 bytes before responsive image delivery. No FPS benchmark or Lighthouse audit was run. Reduced-motion emulation and forced WebGL context loss were not verified in the browser. The renderer emitted an upstream Three.js Clock deprecation warning and the build retained the existing Browserslist data warning.
+
+## Phase 04
+
+Connected native scroll progress to the header, cinematic hero and existing 3D board. Added a controlled board separation with manual override, a static WebGL recovery path, staggered section reveals, a skills stack, a progressive education timeline and the six-project sticky showcase. Contact still prepares a draft in the visitor's email app. The portfolio remains statically prerendered.
+
+Checked dark and light at 360 × 800, 390 × 844, 768 × 1024, 1024 × 768, 1366 × 768, 1440 × 900, and 1920 × 1080. No page-level horizontal overflow was observed. The four tested desktop sizes used the horizontal track. The three smaller sizes kept the normal project layout. Verified all six project link targets, keyboard focus, mobile menu Escape handling, contact navigation and browser Back/Forward. Explicit browser emulation confirmed reduced motion removed the sticky stage and WebGL canvas and kept all six projects visible. A forced context loss switched to the static board and its Retry control restored WebGL. A simulated touch swipe scrolled the 390 px layout by 500 px.
+
+The motion system added no dependencies. PCB traces reuse two instanced draw groups. The Three.js Clock warning originates in the installed React Three Fiber renderer, which constructs `new THREE.Clock()`. The existing Browserslist warning comes from the locked transitive `caniuse-lite` data. Neither warning required a dependency change for Phase 04.
+
+Final ESLint, TypeScript, production build and all six regression tests passed. An isolated 1440 × 900 headless Chrome trace sampled 72 animation-frame intervals during the first 2,628 px of native scrolling on the local development server. After trace instancing, the measured median was 20.7 ms, p95 was 76.4 ms, and the maximum was 104.3 ms. This sample includes long frames and does not establish production FPS or physical-device performance. Lighthouse was outside the verification run.
+
+## Phase 05
+
+Centralized the public academic identity, added the About anchor and bento, organized 48 skills into six searchable categories and preserved five education records. Added five current-learning records and a print-friendly résumé at `/resume`. Numerical skill ratings and unsupported public project claims were removed. Original project content remains in the typed inventory for review, and all six Behance links remain available.
+
+Browser inspection covered 390 × 844, 768 × 1024 and 1440 × 900 in both themes, with zero horizontal overflow. Checked search, filters, native skill disclosure, project evidence, the mobile menu, résumé navigation, the PCB control and the existing horizontal showcase. See the [owner review checklist](CONTENT_INVENTORY.md) for unconfirmed dates and course status, additional project evidence, certificate evidence and the approved CV PDF.
+
+In isolated Chrome, reduced-motion emulation kept About active, selected native immediate scrolling, and showed the static board and regular project layout. The Print Resume button invoked the browser print action. Chrome generated one A4 page with the toolbar hidden. The test output was kept out of the public résumé assets. No production performance benchmark was run.
+
+Final PowerShell lint, TypeScript checking, all nine automated tests and the production build passed. Both `/` and `/resume` are statically prerendered.
+
+## Phase 06
+
+Replaced the public showcase with four entries and kept the native horizontal track. Added the project explorer, web development collection and three static university case studies. The originals stay in the ignored `portfolio-reference/` directory. Published 19 optimized WebP copies, always sourced from the designated front image for covers. Removed four legacy projects and their associations from public views. No additional packages were installed.
+
+The supplied details are incomplete. The public pages label theoretical ADC values separately, describe the evidence in photographs, and omit unverified results, completion dates and individual contributions. See the [evidence checklist](ASSETS_REQUIRED.md).
+
+PowerShell lint, type checking, all 11 tests and the production build passed. Chrome verified the four-card horizontal track at 1440 × 900, combined category and search filtering, both Behance links, three direct case-study routes and front images, lightbox Next/Escape and focus return, and refresh. At 390 × 844 with emulated reduced motion the track reverted to the normal layout with zero horizontal overflow, and the light theme persisted to the résumé.
+
+## Phase 07
+
+Added a local Ctrl/Cmd+K palette, persistent English/Sinhala selection, a portfolio FAQ guide and new routes at `/card`, `/certificates` and `/github`. The palette indexes public records only. Typography, project titles, school names and verified claims remain consistent across languages. Third-party GitHub content uses its original text.
+
+The digital card exports a vCard and uses the browser share and clipboard APIs where available. The locally generated QR image was decoded to `https://pasidu-dilshan.vercel.app/`. Public GitHub requests run server-side on demand with a 30-minute revalidation interval and a direct-profile fallback. No API keys, paid service or AI integration were added.
+
+The local browser rendered live results for `kp-dilshan` and six repository links. Browser checks confirmed Ctrl+K search, keyboard project navigation, Sinhala persistence across refresh, vCard contents and the one published certificate. Two certificate images remain private pending name verification.
+
+Mobile Chrome verification at 390 × 844 confirmed the guide opens, Escape returns focus to its button, light theme switches, and the document has no horizontal overflow. Automated checks cover removed-project exclusions, bilingual command search, vCard privacy, certificate visibility, and GitHub HTTP 429 and network failure behavior.
+
+## Phase 08
+
+The bilingual contact form submits to the Node.js contact API and retains its email fallback. Server validation, a honeypot and request size limits guard intake. A service-role-only PostgreSQL RPC saves valid inquiries and applies durable 15-minute duplicate and rate windows. Phase 09 can manage the inquiry statuses and publish content using the versioned Supabase tables and Storage policies. Typed repository data and local media continue to serve the public pages.
+
+Windows PowerShell lint, type check, 18 tests and the production build passed. An isolated PostgreSQL WASM instance applied all three migrations and applied the reviewed seed twice. Five synthetic inquiries persisted. Duplicate and rate-limit checks passed, public roles were denied inquiry reads and RPC calls, and draft visibility and Storage policies passed against a modeled Supabase Storage schema.
+
+Chrome at 1440 × 900 in English/dark and 390 × 844 in Sinhala/light verified required fields, keyboard focus and zero mobile overflow. The automated API test covers a thrown storage failure. See [backend setup](BACKEND_SETUP.md).
+
+After the three migrations were applied to `pasidu-portfolio-v2`, the restarted port 3102 preview submitted `PHASE 08 TEST P08-3102-8F31` from Chrome. The form reported success and reset. A separate service-role query found exactly one matching row with status `new` and confirmed the saved fields. Duplicate retries returned 409, preserved the form values, and eventually returned 429 with `Retry-After: 900`. Invalid, cross-origin, and oversized requests returned 400, 403 and 413, respectively.
+
+The hosted publishable key could query the profiles table, but PostgreSQL returned `42501` for inquiry reads and direct RPC execution. Both hosted Storage buckets had the expected visibility. An isolated preview configured with an unreachable endpoint returned unavailable and preserved the draft and email fallback. The signed-in `authenticated` role and file-level Storage rules were checked in the earlier isolated database test. The hosted test did not create an Auth user or upload files.
+
+## Phase 09
+
+Added owner sign-in, server-side session checks, a private single-UID allowlist and RLS for authenticated content and inquiry operations. The dashboard covers profiles, projects, categories, project media and associations, skills, education, certificates, résumé/CV, inquiries and site settings. Storage supports signed uploads, temporary private previews, and explicit public approval or withdrawal. Published website data can switch to Supabase after the reviewed seed and environment flag are configured. Phase 08 contact writes remain independent.
+
+An isolated PostgreSQL instance applied migrations 00100–00500 and ran the managed seed twice. It verified owner edits, preservation of a synthetic Phase 08 inquiry, non-owner and anonymous restrictions, storage policy behavior, project and certificate draft/publication behavior, project archive and deletion, related skills and CV visibility.
+
+Chrome at 390 × 844 verified the actual local login page and anonymous dashboard redirect, blocked media requests and mobile fit. A loopback Auth/Data API fixture verified owner login/logout, rejected a non-owner, and exercised no-store dashboard responses, inquiry status changes and project creation, publication and confirmed deletion. A separate public-route fixture returned HTTP 200 for published managed content and HTTP 404 for a draft. The hosted Phase 09 owner login, hosted content updates and real file uploads still need the configured owner account and hosted migrations. No hosted database change was made in Phase 09. Follow the [admin setup guide](ADMIN_SETUP.md).
+
+### Phase 09 hosted seed audit
+
+The hosted published snapshot matched 606 seed strings and exposed 15 exact UTF-8-as-CP437 mismatches across six existing project and education rows. The UTF-8 file now comes directly from Node rather than the PowerShell native-output pipeline. The targeted correction is kept under `supabase/repairs/` for review and manual application. An isolated PostgreSQL test repaired 14 deliberately corrupted values, preserved a simulated owner edit on the fifteenth, and changed zero fields on rerun.
+
+## Phase 11 pre-deployment
+
+The hosted managed publication snapshot matched all 621 verified seed strings, including the previously affected Unicode values. The existing production branch is held behind the release approval gate. See [deployment setup and rollback](DEPLOYMENT.md). Phase 10 remains deferred.

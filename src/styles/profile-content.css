@@ -1,0 +1,127 @@
+.profile-section { background: radial-gradient(ellipse at 92% 15%, var(--glow), transparent 55%); }
+.profile-bento { display: grid; gap: clamp(12px, 2vw, 24px); }
+.profile-bento article { min-width: 0; padding: clamp(20px, 3.7vw, 42px); }
+.profile-bento h3, .learning-panel h3 { font-weight: 700; letter-spacing: -.036em; font-size: clamp(1.2rem, 2vw, 1.7rem); }
+.profile-intro h3 { font-size: clamp(1.75rem, 3.8vw, 3.3rem); line-height: 1.02; }
+.profile-bento p { color: var(--text-secondary); margin-top: 10px; }
+.profile-intro p { max-width: 62ch; }
+.profile-academic, .profile-actions { background: var(--surface-raised); }
+.profile-academic svg, .profile-interest svg, .learning-panel svg { color: var(--accent); margin-bottom: 12px; }
+.profile-academic p:last-child { color: var(--muted); font-size: .9rem; }
+.profile-interest p { font-size: .94rem; }
+.profile-actions { display: flex; flex-wrap: wrap; gap: 20px 28px; align-items: start; }
+.profile-actions .button { margin-top: 10px; margin-right: 8px; }
+.profile-text-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.profile-text-link svg { flex: none; }
+
+.skills-explorer { min-width: 0; }
+.explorer-controls { display: grid; gap: 14px; padding: 16px; }
+.explorer-controls label { min-width: 0; display: grid; gap: 5px; font-size: .88rem; font-weight: 600; }
+.explorer-controls select { appearance: auto; padding-left: 12px; padding-right: 12px; text-overflow: ellipsis; }
+.explorer-search { position: relative; }
+.explorer-search input { padding-left: 39px; }
+.explorer-search > svg { position: absolute; inset: 13px auto auto 12px; color: var(--accent); pointer-events: none; }
+.explorer-count { font: 500 .76rem/1.45 var(--font-code); color: var(--muted); margin: 15px 2px 14px; }
+.explorer-grid { display: grid; gap: clamp(14px, 2vw, 24px); align-items: start; }
+.explorer-group { min-width: 0; padding: clamp(18px, 2.7vw, 31px); }
+.explorer-group h3 { display: flex; gap: 9px; align-items: flex-start; font-size: clamp(1.23rem, 2.15vw, 1.85rem); font-weight: 700; letter-spacing: -.04em; margin-bottom: 12px; }
+.explorer-group h3 svg { color: var(--accent); flex: none; margin-top: 2px; }
+.explorer-skill-list { display: grid; gap: 7px; }
+.explorer-skill, .explorer-more { border: 1px solid var(--line); border-radius: var(--radius-small); }
+.explorer-skill[open] { border-color: var(--control-line); }
+.explorer-skill summary, .explorer-more > summary {
+  display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 44px; padding: 8px 10px;
+  cursor: pointer; list-style: none; color: var(--text); line-height: 1.24; font-weight: 600; font-size: .92rem;
+  border-radius: var(--radius-small);
+}
+.explorer-skill summary::-webkit-details-marker, .explorer-more summary::-webkit-details-marker { display: none; }
+.explorer-skill summary svg { flex: none; color: var(--accent); }
+.explorer-skill summary small { display: block; color: var(--muted); margin-top: 4px; font: 500 .69rem/1.25 var(--font-code); }
+.skill-chevron { margin-left: auto; transition: rotate var(--motion-quick) var(--motion-ease); }
+details[open] > summary .skill-chevron { rotate: 180deg; }
+.skill-detail { padding: 7px 12px 10px; color: var(--text-secondary); font-size: .86rem; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.skill-detail a { font-size: .8rem; }
+.project-card-body > h3 + .project-actions { margin-top: 13px; }
+.explorer-more { margin-top: 10px; padding: 0 3px 3px; border-color: transparent; }
+.explorer-more > summary { color: var(--accent); width: fit-content; }
+.explorer-more > ul { margin-top: 4px; }
+.explorer-empty { grid-column: 1 / -1; padding: 24px; }
+.explorer-empty h3 { font-size: 1.35rem; font-weight: 650; }
+.explorer-empty p { margin: 8px 0 15px; color: var(--text-secondary); }
+@media (hover: hover) {
+  :is(.explorer-skill, .explorer-more) summary:hover { background: var(--surface-raised); }
+}
+
+.learning-panel { display: grid; margin-top: clamp(26px, 5vw, 64px); padding: clamp(20px, 3.6vw, 40px); gap: clamp(15px, 3vw, 38px); background: var(--surface-raised); }
+.learning-panel ul { display: grid; gap: 9px; }
+.learning-panel li { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; align-items: baseline; padding-block: 8px; border-bottom: 1px solid var(--line); }
+.learning-panel li small { color: var(--accent); font: 500 .72rem/1.4 var(--font-code); }
+.education-status { margin-top: 4px; color: var(--muted); font-size: .86rem; }
+.inquiry-fields { display: grid; gap: 16px; min-inline-size: 0; }
+.inquiry-fields select { appearance: auto; }
+.inquiry-trap { display: none; }
+.inquiry-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.inquiry-actions button:disabled { opacity: .65; }
+.inquiry-status:empty { display: none; }
+
+.resume-page { max-width: 1040px; padding-block: clamp(24px, 5vw, 64px); }
+.resume-toolbar, .resume-toolbar > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.resume-toolbar { justify-content: space-between; margin-bottom: 15px; }
+.resume-sheet { padding: clamp(20px, 5vw, 58px); }
+.resume-heading h1 { font-size: clamp(2.2rem, 5.2vw, 4.55rem); font-weight: 700; letter-spacing: -.065em; }
+.resume-heading > p { margin-top: 10px; color: var(--text-secondary); }
+.resume-links { display: flex; flex-wrap: wrap; column-gap: 14px; align-items: center; font-style: normal; color: var(--muted); margin-block: 9px; }
+.resume-links a { min-height: 44px; display: inline-flex; align-items: center; overflow-wrap: anywhere; }
+.resume-sheet a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.resume-summary { max-width: 72ch; }
+.resume-content { margin-top: 24px; display: grid; gap: 23px; }
+.resume-content section { min-width: 0; padding-top: 17px; border-top: 1px solid var(--line); }
+.resume-content h2 { margin-bottom: 13px; font-size: clamp(1.3rem, 2.4vw, 1.75rem); font-weight: 700; }
+.resume-content h3 { font-size: 1.05rem; font-weight: 700; }
+.resume-education { display: grid; gap: 10px; }
+.resume-education li span { display: block; color: var(--muted); }
+.resume-skills { display: flex; flex-wrap: wrap; gap: 7px; }
+.resume-skills li { border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+.resume-skills small { margin-left: 4px; color: var(--muted); font: 500 .65rem/1.2 var(--font-code); }
+.resume-project p { color: var(--text-secondary); margin-block: 5px; }
+.resume-project a { display: inline-flex; min-height: 44px; gap: 5px; align-items: center; }
+.resume-learning { display: grid; gap: 3px; padding-left: 17px; list-style: disc; color: var(--text-secondary); }
+
+@media (min-width: 700px) {
+  .profile-bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .profile-intro { grid-column: span 4; }
+  .profile-academic { grid-column: span 2; }
+  .profile-interest { grid-column: span 2; }
+  .profile-actions { grid-column: 1 / -1; justify-content: space-between; }
+  .explorer-controls, .explorer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .learning-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .resume-content { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) and (min-height: 690px) {
+  .explorer-controls { position: sticky; z-index: 4; top: 101px; background: var(--glass); box-shadow: var(--shadow); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-chevron { transition: none; }
+}
+
+@page resume-page { size: A4; margin: 12mm; }
+@media print {
+  body:has(.resume-page) { background: white; color: black; }
+  body:has(.resume-page) .skip-link, .resume-toolbar { display: none !important; }
+  .resume-page { page: resume-page; width: 100%; max-width: none; padding: 0; }
+  .resume-sheet { border: 0; border-radius: 0; background: white; color: black; margin: 0; padding: 0; font-size: 9.5pt; }
+  .resume-heading h1 { font-size: 26pt; }
+  .resume-heading h1, .resume-content h2, .resume-content h3 { break-after: avoid; }
+  .resume-heading > p, .resume-links, .resume-education li span, .resume-skills small, .resume-project p, .resume-learning { color: #252020; }
+  .resume-links, .resume-heading > p { margin-top: 4px; }
+  .resume-sheet a { color: black; }
+  .resume-links a, .resume-project a { min-height: auto; display: inline; }
+  .resume-content { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 20px; margin-top: 12px; }
+  .resume-content section { border-color: #bbb; padding-top: 9px; }
+  .resume-content h2 { font-size: 13pt; margin-bottom: 6px; }
+  .resume-education { gap: 5px; }
+  .resume-skills { gap: 3px; }
+  .resume-skills li { border-color: #bbb; padding: 1px 4px; }
+  .resume-skills small { font-size: 6.5pt; }
+  .resume-content li, .resume-project { break-inside: avoid; }
+}

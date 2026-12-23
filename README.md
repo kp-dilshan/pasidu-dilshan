@@ -1,70 +1,40 @@
-# Getting Started with Create React App
+# Pasidu Dilshan Portfolio V2.0
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Next.js App Router, React, TypeScript and Tailwind CSS. Use the root directory and a supported Node.js 22 or 24 release. On Windows, run npm through `npm.cmd`.
 
-## Available Scripts
+```powershell
+npm.cmd ci
+npm.cmd run dev -- --port 3000
+npm.cmd run lint
+npm.cmd run typecheck
+npm.cmd test
+npm.cmd run build
+npm.cmd start -- --port 3000
+```
 
-In the project directory, you can run:
+Open [localhost:3000](http://localhost:3000). Use another port if the previous CRA server is still running. Run the production server after the build, with the development server stopped or on another port.
 
-### `npm start`
+## Source layout
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- `src/app/` holds routes and the root layout.
+- `src/components/` contains layout, UI, sections, motion and a documented location for future 3D.
+- `src/data/` and `src/types/` hold portfolio content and models.
+- `src/hooks/`, `src/lib/` and `src/styles/` hold shared behavior and styling.
+- `src/server/` contains GitHub fetching, inquiry validation/delivery and server-only Supabase access.
+- `public/` holds existing assets and `tests/` covers content parity and contact draft encoding.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Use Vercel's Next.js framework preset with the repository root as the root directory. The public site works without Supabase. For inquiry storage, review [.env.example](.env.example) and the [Sinhala backend setup guide](docs/BACKEND_SETUP.md). The versioned migrations live in `supabase/migrations/`.
 
-### `npm test`
+## Recovery
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+[The baseline inventory](docs/MIGRATION_BASELINE.md) records the original paths and hashes. The local ignored `.migration-backup/` contains the complete pre-migration files, including the existing JSX comma fix that was absent from Git HEAD. The old CRA README is also in that snapshot and in Git history.
 
-### `npm run build`
+To recover without overwriting newer work, copy only the inventoried paths from the snapshot to a separate recovery directory, then run `npm.cmd ci` and `npm.cmd start` there. If this migration has been committed, revert the migration commit on its own and restore the inventoried working-tree files from the snapshot as needed. Keep the snapshot until the rollback has been verified.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Owner dashboard
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+With the Phase 09 migrations applied and the owner Auth account approved, open [local admin login](http://localhost:3102/admin/login). Follow the [Sinhala admin setup](docs/ADMIN_SETUP.md) for owner approval, content initialization and recovery.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## GitHub and Vercel deployment
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+See the [Sinhala deployment guide](docs/DEPLOYMENT.md) for environment scopes, preview verification, the production approval gate, and rollback.

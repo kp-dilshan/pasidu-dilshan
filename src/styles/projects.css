@@ -1,0 +1,29 @@
+.showcase-heading { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0 18px; }
+.showcase-heading > a { margin-bottom: 22px; }
+.project-card-body .showcase-eyebrow, .showcase-eyebrow { color: var(--accent); font: 500 .75rem/1.5 var(--font-code); flex: none; }
+.project-route { max-width: 1230px; padding-block: clamp(24px, 5vw, 70px); }
+.project-route-heading { margin-block: clamp(25px, 5vw, 62px) 26px; }
+.project-route-heading h1 { font-size: clamp(2.35rem, 6vw, 5rem); font-weight: 700; letter-spacing: -.063em; max-width: 19ch; }
+.project-route-heading p { margin-top: 10px; color: var(--text-secondary); max-width: 62ch; }
+.project-route-heading .project-stack { margin-top: 15px; }
+.project-route .project-card h2 { font-size: clamp(1.3rem, 2.4vw, 2rem); font-weight: 700; }
+.project-filters { position: static; }
+.case-cover { position: relative; height: clamp(270px, 70vw, 620px); overflow: hidden; background: var(--surface-raised); }
+.case-sections, .gallery-grid { display: grid; gap: 14px; }
+.case-sections { margin-block: 25px; grid-template-columns: repeat(auto-fit,minmax(min(100%, 260px),1fr)); }
+.case-sections section { padding: clamp(16px, 3vw, 30px); }
+.case-study h2 { font-size: clamp(1.2rem, 2vw, 1.7rem); font-weight: 700; margin-bottom: 10px; }
+.case-study section p, .gallery-dialog figcaption { color: var(--text-secondary); }
+.case-gallery { margin-block: 32px; }
+.case-gallery video { width: 100%; max-height: 72vh; }
+.gallery-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.gallery-tile { position: relative; aspect-ratio: 4/3; overflow: hidden; }
+.gallery-tile:hover { border-color: var(--accent); }
+.gallery-dialog { color: var(--text); width: min(95vw, 910px); max-height: 92dvh; margin: auto; padding: 12px; }
+.gallery-dialog::backdrop { background: rgb(0 0 0 / 78%); }
+.gallery-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.gallery-enlarged { width: 100%; height: min(63dvh, 640px); position: relative; touch-action: pan-y; }
+.gallery-dialog figcaption { padding: 8px 0; }
+.case-back { margin-top: 14px; }
+.resume-project + .resume-project { margin-top: 5px; }
+@media(min-width:768px) { .gallery-grid, .project-filters { grid-template-columns: repeat(3,minmax(0,1fr)); } }

@@ -1,0 +1,13 @@
+node_modules
+.migration-backup/
+.npm-cache/
+.next/
+out/
+build/
+coverage/
+.vercel/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+/portfolio-reference/
