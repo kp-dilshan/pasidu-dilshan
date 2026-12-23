@@ -1,3 +1,2 @@
-# 3D components
-
-Put optional 3D scenes and their static alternatives here when Phase 04 calls for them. Keep the public content and navigation usable without WebGL.
+# Crimson Signal
+The homepage uses a lazily loaded Three.js shader field and a matching SVG fallback. The line and point batches share a procedural depth model. Motion respects reduced motion, document visibility, hero intersection and the pause control.

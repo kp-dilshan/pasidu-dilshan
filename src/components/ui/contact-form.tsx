@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight, Mail } from 'lucide-react';
-import { T, useTranslate } from '@/components/ui/language';
+import { T } from '@/components/ui/language';
 import { contactDraft } from '@/lib/contact';
 import { inquiryLimits, projectTypes, type InquiryCode } from '@/lib/inquiry';
 
@@ -17,7 +17,6 @@ const messages: Record<InquiryCode, string> = {
 };
 
 export function ContactForm({ email }: { email: string }) {
-  const t = useTranslate();
   const formRef = useRef<HTMLFormElement>(null);
   const busy = useRef(false);
   const [submitting, setSubmitting] = useState(false);
@@ -58,9 +57,9 @@ export function ContactForm({ email }: { email: string }) {
     const data = new FormData(formRef.current);
     const field = (key: string) => String(data.get(key) ?? '');
     const body = [
-      field('projectType') && `${t('Project type')}: ${t(field('projectType'))}`,
-      field('budget') && `${t('Budget range (optional)')}: ${field('budget')}`,
-      field('timeline') && `${t('Timeline (optional)')}: ${field('timeline')}`,
+      field('projectType') && `Project type: ${field('projectType')}`,
+      field('budget') && `Budget range (optional): ${field('budget')}`,
+      field('timeline') && `Timeline (optional): ${field('timeline')}`,
       field('message'),
     ].filter(Boolean).join('\n');
     window.location.href = contactDraft(email, field('name'), field('email'), body);
@@ -75,8 +74,8 @@ export function ContactForm({ email }: { email: string }) {
       onInvalidCapture={(event) => {
         const field = event.target;
         if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement) {
-          field.setCustomValidity(t(field.validity.valueMissing ? 'Complete this field.' : field.validity.typeMismatch
-            ? 'Enter a valid email address.' : 'Check the length and format of this field.'));
+          field.setCustomValidity(field.validity.valueMissing ? 'Complete this field.' : field.validity.typeMismatch
+            ? 'Enter a valid email address.' : 'Check the length and format of this field.');
         }
       }}>
       <p><T>Send a project inquiry or contact me directly by email.</T>{' '}<a href={`mailto:${email}`}>{email}</a>.</p>
@@ -86,8 +85,8 @@ export function ContactForm({ email }: { email: string }) {
           <label><T>Email address</T><input className="contact-field" name="email" type="email" autoComplete="email" required maxLength={inquiryLimits.email} /></label>
         </div>
         <label data-reveal="rise"><T>Project type</T><select className="contact-field" name="projectType" required defaultValue="">
-          <option value="" disabled>{t('Select a project type')}</option>
-          {projectTypes.map((type) => <option value={type} key={type}>{t(type)}</option>)}
+          <option value="" disabled>{'Select a project type'}</option>
+          {projectTypes.map((type) => <option value={type} key={type}>{type}</option>)}
         </select></label>
         <div className="contact-form-row" data-reveal="rise">
           <label><T>Budget range (optional)</T><input className="contact-field" name="budget" maxLength={inquiryLimits.budget} /></label>
@@ -102,13 +101,13 @@ export function ContactForm({ email }: { email: string }) {
       </fieldset>
       <div className="inquiry-actions">
         <button type="submit" className="button button-primary" disabled={submitting}>
-          {t(submitting ? 'Sending inquiry…' : 'Send inquiry')} <ArrowUpRight size={18} aria-hidden />
+          {submitting ? 'Sending inquiry…' : 'Send inquiry'} <ArrowUpRight size={18} aria-hidden />
         </button>
         <button type="button" className="button button-secondary" disabled={submitting} onClick={openEmailDraft}>
           <Mail size={17} aria-hidden /> <T>Open Email Draft</T>
         </button>
       </div>
-      <p className="inquiry-status" role="status" aria-live="polite">{status ? t(messages[status]) : ''}</p>
+      <p className="inquiry-status" role="status" aria-live="polite">{status ? messages[status] : ''}</p>
     </form>
   );
 }

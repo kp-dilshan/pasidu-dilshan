@@ -38,3 +38,5 @@ With the Phase 09 migrations applied and the owner Auth account approved, open [
 ## GitHub and Vercel deployment
 
 See the [Sinhala deployment guide](docs/DEPLOYMENT.md) for environment scopes, preview verification, the production approval gate, and rollback.
+
+[Live portfolio](https://pasidu-dilshan.vercel.app/) · [Owner dashboard](https://pasidu-dilshan.vercel.app/admin/dashboard)

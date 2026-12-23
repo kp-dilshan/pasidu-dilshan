@@ -1,7 +1,4 @@
-.language-toggle { min-width: 66px; padding-inline: 7px; gap: 4px; color: var(--muted); }
-.language-toggle [data-selected="true"] { color: var(--accent); }
-.guide-launch { position: fixed; bottom: 12px; inset-inline-end: 12px; z-index: 42; box-shadow: var(--shadow); }
-body:has(.cinematic-hero[data-running="true"]) .guide-launch { bottom: 76px; }
+.guide-dock { display: flex; justify-content: flex-end; padding-block: 10px calc(10px + env(safe-area-inset-bottom, 0px)); }
 .smart-dialog { width: min(94vw, 620px); color: var(--text); margin: auto; max-height: 85dvh; padding: clamp(12px, 3vw, 24px); }
 .smart-dialog::backdrop { background: rgb(0 0 0 / 68%); }
 .smart-dialog h2 { font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 650; }
@@ -20,7 +17,6 @@ body:has(.cinematic-hero[data-running="true"]) .guide-launch { bottom: 76px; }
 .digital-qr img { background: white; border-radius: 8px; margin-bottom: 8px; }
 .digital-qr a { color: var(--accent); }
 .project-route h2 { font-weight: 650; }
-html[lang="si"] .cinematic-discipline { letter-spacing: normal; }
 @media(max-width: 1120px) {
   .nav-links { display: none; }
   .menu-toggle { display: inline-flex; }
@@ -31,6 +27,5 @@ html[lang="si"] .cinematic-discipline { letter-spacing: normal; }
   .nav-actions { gap: 4px; }
   .digital-card { grid-template-columns: minmax(0,1fr); }
   .digital-portrait { width: min(170px, 60%); }
-  .guide-launch { bottom: 8px; inset-inline-end: 8px; }
 }
 @media print { .guide-launch, .smart-dialog { display: none !important; } }

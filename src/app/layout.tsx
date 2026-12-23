@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { loadPublicContent } from '@/server/public-content';
 import { themeBootstrap } from '@/lib/theme';
-import { languageBootstrap } from '@/lib/language';
 import { PortfolioTools } from '@/components/ui/portfolio-tools';
 import { commandEntries, guideEntries } from '@/data/guide';
 import { T } from '@/components/ui/language';
@@ -30,7 +29,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         {/* Restore the user's choice before the first paint. */}
-        <script dangerouslySetInnerHTML={{ __html: themeBootstrap + '\n' + languageBootstrap }} />
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
       </head>
       <body>
         <a className="skip-link" href="#main-content"><T>Skip to content</T></a>

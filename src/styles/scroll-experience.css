@@ -41,12 +41,8 @@
 .nav-links a[aria-current]::after, .mobile-nav a[aria-current]::after { transform: scaleX(1); }
 
 .cinematic-title { translate: 0 calc(var(--hero-exit, 0) * -26px); }
-.hero-portrait { transform: translateY(calc(var(--hero-exit, 0) * 58px)); }
 .hero-grid { translate: 0 calc(var(--hero-exit, 0) * -20px); }
 .hero-illumination { scale: calc(1 + var(--hero-exit, 0) * .15); }
-.hero-paths { opacity: calc(.3 + var(--hero-exit, 0) * .28); }
-.hero-paths .circuit-nodes { stroke-width: calc(1px + var(--hero-exit, 0) * 1.25px); }
-.engineering-display { opacity: calc(1 - var(--hero-exit, 0) * .65); }
 
 .skills-transition, .contact-transition { position: relative; isolation: isolate; }
 .skills-transition {
@@ -158,8 +154,7 @@
 }
 
 @media (max-width: 767px) {
-  .cinematic-title, .hero-grid, .hero-portrait { translate: none; }
-  .hero-portrait { translate: -50% 0; transform: none; }
+  .cinematic-title, .hero-grid { translate: none; }
   .hero-illumination { scale: 1; }
   .education-list::before, .education-list::after { inset-block-end: 80px; }
   .education-entry > [data-reveal] { padding-left: 43px; }

@@ -1,11 +1,9 @@
-import { CircuitPaths } from './circuit-paths';
+import { SignalScene } from '../three/signal-scene';
 
 export function HeroBackground() {
-  return (
-    <div className="hero-environment" aria-hidden="true">
-      <div className="hero-illumination" /><div className="hero-grid" />
-      <CircuitPaths />
-      <div className="hero-particles"><i /><i /><i /><i /><i /><i /></div>
-    </div>
-  );
+  return <div className="hero-environment">
+    <div className="hero-illumination" aria-hidden="true" />
+    <div className="hero-grid" aria-hidden="true" />
+    <SignalScene />
+  </div>;
 }

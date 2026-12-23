@@ -5,7 +5,7 @@ import { Menu, X } from 'lucide-react';
 import { Brand } from '@/components/ui/brand';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { SearchButton } from '@/components/ui/portfolio-tools';
-import { LanguageToggle, T } from '@/components/ui/language';
+import { T } from '@/components/ui/language';
 import { sections } from '@/lib/navigation';
 import { useScrollExperience } from '@/components/animations/scroll-experience';
 
@@ -36,7 +36,6 @@ export function Header({ name }: { name: string }) {
           <div className="nav-actions">
             <ThemeToggle />
             <SearchButton />
-            <LanguageToggle />
             <button ref={toggle} type="button" aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}
               className="button button-icon menu-toggle">

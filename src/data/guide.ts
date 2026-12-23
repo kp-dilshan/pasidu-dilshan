@@ -14,12 +14,11 @@ export const commandEntries: readonly Command[] = [
   { label: 'GitHub Activity', href: '/github', keywords: 'repositories public activity' },
   ...certificates.some((item) => item.visibility === 'verified') ? [{ label: 'Certificates', href: '/certificates', keywords: 'credentials awards courses' }] : [],
   { label: 'Switch theme', action: 'theme', keywords: 'dark light settings' },
-  { label: 'Switch language', action: 'language', keywords: 'English Sinhala settings' },
 ];
 export const guideEntries = [
   { question: 'What is your engineering background?', answer: `${profile.academic.specialization} · ${profile.academic.position} · ${profile.academic.faculty}, ${profile.academic.university}`, href: '/#about', label: 'About' },
   { question: 'Where can I see your academic qualifications?', answer: 'The education timeline and résumé list academic records and current learning.', href: '/#education', label: 'Education' },
   { question: 'Which technical topics are listed?', answer: 'Browse electronics, automation, software, engineering design, cloud and creative technology.', href: '/#skills', label: 'Skills' },
-  { question: 'Where can I find published projects?', answer: 'Browse the web collection and three university case studies.', href: '/projects', label: 'All Projects' },
+  { question: 'Where can I find published projects?', answer: 'Browse the web collection and published engineering case studies.', href: '/projects', label: 'All Projects' },
   { question: 'How can I contact you?', answer: 'Use the public email link or prepare a draft from the contact form.', href: '/#contact', label: 'Contact' },
 ] as const;

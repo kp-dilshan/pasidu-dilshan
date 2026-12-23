@@ -99,10 +99,12 @@
   .button-icon { width: var(--control-size); padding: 0; }
   .button.unavailable { color: var(--muted); border-color: var(--line); background: transparent; }
 
+  :root { --header-clearance: calc(82px + env(safe-area-inset-top, 0px)); }
+
   .site-header {
     position: fixed;
     z-index: 50;
-    inset: 16px var(--gutter) auto;
+    inset: calc(12px + env(safe-area-inset-top, 0px)) var(--gutter) auto;
   }
 
   .nav-shell {

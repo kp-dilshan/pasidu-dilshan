@@ -1,11 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { T, useTranslate } from './language';
+import { T } from './language';
 
 export function CardActions({ portfolioUrl }: { portfolioUrl: string }) {
   const [status, setStatus] = useState('');
-  const t = useTranslate();
 
   async function copy() {
     if (!navigator.clipboard) { setStatus('Copy the link shown below.'); return; }
@@ -26,7 +25,7 @@ export function CardActions({ portfolioUrl }: { portfolioUrl: string }) {
         <button type="button" className="button button-secondary" onClick={copy}><T>Copy portfolio link</T></button>
         <a className="button button-secondary" href="/card/contact" download="pasidu-dilshan.vcf"><T>Download contact card</T></a>
       </div>
-      <p role="status">{t(status)}</p>
+      <p role="status">{status}</p>
     </>
   );
 }

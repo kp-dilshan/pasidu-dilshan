@@ -72,5 +72,19 @@ The four variable WOFF2 files and their SIL Open Font License texts live in `pub
 ## Smart features
 
 - The palette and local guide use the native modal dialog. The search field uses a listbox with an active descendant, and Escape restores focus to the trigger on dismissal.
-- The document `lang` attribute follows the EN / සිං setting. The home and detail menus share the preference, and Sinhala text uses the local Noto Sans Sinhala font.
+- Since V2.1, the public document uses `lang="en"` and ignores saved `pdk-language` values. The owner editor retains its Sinhala content fields and local font support.
+
+## V2.1 hero refinements before Crimson Signal
+
+The portrait and engineering board occupy separate grid cells. The board viewport clips both WebGL and SVG output, so changes in rotation or part separation cannot cross into the portrait. Mobile places both primary actions before the visual row. The header reserves clearance that includes the safe-area inset. The portfolio guide is an in-flow control and is also available in the command palette.
+
+The original transparent portrait stays in use. Only narrow side edges and the lower suit are faded with alpha masks. The light theme uses a smoother lower transition and weaker background lighting. The board uses a chamfered laminate, modeled mounting holes and metallic annular rings, instanced traces and components, a conceptual antenna and a layered USB connector. It is a conceptual visualization and has no manufacturing specification.
+
+WebGL remains lazy and is limited to eligible desktop pointers. The static board is used for touch layouts, reduced motion, and a lost WebGL context. Desktop DPR is capped at 1.25 and active rendering pauses when the board is offscreen, the tab is hidden or the user pauses motion.
+
+## V2.1 Crimson Signal
+
+The hero portrait remains the foreground subject. A full-bleed, borderless depth field suggests an oscilloscope trace through parallel lines, a traveling pulse and a small set of signal-bound points. The left text area stays quiet. A soft exclusion mask opens space beneath the portrait while the original transparent photo occludes the background. The same field flows behind the centered portrait on narrow layouts. Warm ivory and rose provide the light treatment, and dark burgundy with restrained crimson provides the dark treatment.
+
+The entrance reveals the name and portrait first, then brings in ambient light and the signal. CTA links are usable immediately. Shader uniforms drive pointer and scroll damping and time-based movement without React updates per frame. The field uses two geometry batches, a DPR cap of 1 on narrow screens and 1.25 on larger screens, and a matching static illustration for reduced motion, data-saver sessions, constrained devices and WebGL context loss.
 - The digital card prints no private address or phone in its downloadable contact file. Optional features reuse the portfolio surface, button and focus tokens.

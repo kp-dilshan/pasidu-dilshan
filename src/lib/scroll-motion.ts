@@ -26,12 +26,5 @@ export function focusedProjectProgress(offset: number, travel: number) {
   return progressBetween(offset, 0, travel);
 }
 
-export function boardSeparation(heroExit: number, manuallyExploded: boolean) {
-  if (manuallyExploded) return 1;
-  const unfold = progressBetween(heroExit, .13, .64);
-  const folded = unfold * unfold * (3 - 2 * unfold);
-  return folded * (1 - .28 * progressBetween(heroExit, .82, 1));
-}
-
-/** Sampled by the existing board render loop without putting scroll frames in React state. */
+/** Sampled by the signal render loop without putting scroll frames in React state. */
 export const heroScroll = { current: 0 };

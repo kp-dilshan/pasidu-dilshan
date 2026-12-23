@@ -1,4 +1,4 @@
-import { LanguageToggle, T } from '@/components/ui/language';
+import { T } from '@/components/ui/language';
 import { SearchButton } from '@/components/ui/portfolio-tools';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -27,7 +27,6 @@ export default async function ResumePage() {
         <Link href="/" className="button button-secondary"><ArrowLeft size={18} aria-hidden /><T>{"Back to Portfolio"}</T></Link>
         <div>
           <ThemeToggle />
-          <LanguageToggle />
           <SearchButton />
           <PrintResume />
           {resume.approvedPdf && <a className="button button-secondary" href={resume.approvedPdf.url} download={resume.approvedPdf.filename}><T>{"Download CV"}</T></a>}
@@ -42,7 +41,7 @@ export default async function ResumePage() {
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
             {socialLinks.map(({ platform, url }) => <a key={platform} href={url}>{platform}</a>)}
           </address>
-          <p className="resume-summary"><T si={resume.summary.si}>{resume.summary.en}</T></p>
+          <p className="resume-summary"><T>{resume.summary.en}</T></p>
         </header>
         <div className="resume-content">
           <section>

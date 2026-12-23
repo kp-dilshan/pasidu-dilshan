@@ -1,6 +1,6 @@
 'use client';
 
-import { T, useTranslate } from '@/components/ui/language';
+import { T } from '@/components/ui/language';
 
 
 import { useId, useState } from 'react';
@@ -46,10 +46,9 @@ export function SkillsExplorer({ items, categories, evidence }: {
   evidence: ProjectEvidence;
 }) {
   const [category, setCategory] = useState<CategoryFilter>('all');
-  const t = useTranslate();
   const [query, setQuery] = useState('');
   const resultId = useId();
-  const filtered = filterSkills(items, category, query, t);
+  const filtered = filterSkills(items, category, query);
   const groups = categories.map((group) => ({ ...group, items: filtered.filter((skill) => skill.category === group.id) }))
     .filter((group) => group.items.length);
   const browsingAll = category === 'all' && !query.trim();
@@ -66,7 +65,7 @@ export function SkillsExplorer({ items, categories, evidence }: {
           <T>Search skills</T>
           <span className="explorer-search">
             <Search size={18} aria-hidden />
-            <input className="contact-field" type="search" placeholder={t('Search by name or topic')}
+            <input className="contact-field" type="search" placeholder={'Search by name or topic'}
               aria-controls={resultId} value={query} onChange={(event) => setQuery(event.target.value)} />
           </span>
         </label>
@@ -74,12 +73,12 @@ export function SkillsExplorer({ items, categories, evidence }: {
           <T>Category</T>
           <select className="contact-field" aria-controls={resultId} value={category}
             onChange={(event) => setCategory(event.target.value as CategoryFilter)}>
-            <option value="all">{t('All categories')}</option>
-            {categories.map((group) => <option key={group.id} value={group.id}>{t(group.title)}</option>)}
+            <option value="all">{'All categories'}</option>
+            {categories.map((group) => <option key={group.id} value={group.id}>{group.title}</option>)}
           </select>
         </label>
       </div>
-      <p className="explorer-count" role="status">{filtered.length} {t(filtered.length === 1 ? 'skill' : 'skills')} {t('across')} {groups.length} {t(groups.length === 1 ? 'category' : 'categories')}</p>
+      <p className="explorer-count" role="status">{filtered.length} {filtered.length === 1 ? 'skill' : 'skills'} {'across'} {groups.length} {groups.length === 1 ? 'category' : 'categories'}</p>
       <div className="explorer-grid" id={resultId}>
         {groups.map((group) => {
           const Icon = icons[group.icon];
@@ -91,7 +90,7 @@ export function SkillsExplorer({ items, categories, evidence }: {
               <SkillList items={preview} evidence={evidence} />
               {rest.length > 0 && (
                 <details className="explorer-more">
-                  <summary>{t('Show')} {rest.length} {t('more')} <ChevronDown size={17} className="skill-chevron" aria-hidden /></summary>
+                  <summary>{'Show'} {rest.length} {'more'} <ChevronDown size={17} className="skill-chevron" aria-hidden /></summary>
                   <SkillList items={rest} evidence={evidence} />
                 </details>
               )}

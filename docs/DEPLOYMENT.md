@@ -1,11 +1,13 @@
 # Phase 11 deployment
 
+V2.0 live production release එක GitHub `main` commit `62860ba` සහ Vercel deployment `dpl_9e514ekweVyNks9T1jJn6cgidk77` මත ධාවනය වෙනවා. [Public portfolio](https://pasidu-dilshan.vercel.app/) · [Owner dashboard](https://pasidu-dilshan.vercel.app/admin/dashboard) · [Deployment record](https://vercel.com/pasidu-dilshan-kariyawasams-projects/pasidu-dilshan/9e514ekweVyNks9T1jJn6cgidk77)
+
 Production domain එක [pasidu-dilshan.vercel.app](https://pasidu-dilshan.vercel.app/) යි. Repository එක [kp-dilshan/pasidu-dilshan](https://github.com/kp-dilshan/pasidu-dilshan) යි. Preview verification සහ explicit approval අවසන් වන තෙක් production branch merge කිරීම හෝ production promotion කිරීම සිදු නොකරන්න.
 
 ## Existing Vercel project එක සකස් කිරීම
 
 1. Vercel Dashboard හි existing project එක විවෘත කරන්න. **Settings → Git** යටතේ repository එක සහ production branch එක `main` බව තහවුරු කරන්න. Root Directory එක repository root එකයි. `portfolio-v2` branch එක Preview සඳහා පමණක් භාවිත කරන්න.
-2. Node.js **24.x** තෝරන්න. `vercel.json` Next.js preset, `npm ci` සහ `npm run build` නියම කරනවා. CRA සඳහා කලින් දමා තිබූ Output Directory override එකක් තිබේ නම්, එය ඉවත් කර Next.js default එක භාවිත කරන්න.
+2. Existing Vercel project එක Node.js **22.x** භාවිත කරනවා. Repository එක Node.js 22.x සහ 24.x දෙකටම සහාය දක්වනවා. `vercel.json` Next.js preset, `npm ci` සහ `npm run build` නියම කරනවා. Output Directory එක Next.js default එකට තබන්න.
 3. **Settings → Environment Variables** තුළ මේ variables `portfolio-v2` Preview branch එකට එක් කරන්න. Production release එකට පෙර Production scope එකටත් එක් කරන්න. Project URL සහ key දෙකම එකම Supabase project එකෙන් ලබාගන්න.
 
 | Variable | අගය ලබාගන්නා තැන |
@@ -33,6 +35,11 @@ Preview pass වූ පසු URL එක, exact Git commit එක සහ checks 
 ## Rollback සහ updates
 
 - Vercel **Deployments** හි දැනට production domain එක භාවිත කරන deployment එක release එකට පෙර සටහන් කරන්න. Rollback එකක් අවශ්‍ය නම් Vercel **Instant Rollback** මඟින් එම deployment එක නැවත තෝරන්න. ඉන් පසුව Git history එකට revert commit එකක් එක් කර කේතය සමාන කරන්න. Force push අවශ්‍ය නැහැ.
+- V2.0 සඳහා තහවුරු කළ V1 rollback reference එක Git tag `rollback/portfolio-v1-before-v2` (`5056d4d`) සහ Vercel deployment `dpl_7CaG2TfVPh1FKhhVwm8qdLA76RRM` යි. [පෙර production deployment](https://vercel.com/pasidu-dilshan-kariyawasams-projects/pasidu-dilshan/7CaG2TfVPh1FKhhVwm8qdLA76RRM)
 - Code rollback එකෙන් Supabase data ආපසු හැරෙන්නේ නැහැ. Content changes සඳහා පෙර අගයන් record-by-record restore කරන්න. විශාල changes වලට පෙර Supabase database export සහ අවශ්‍ය Storage ගොනු වෙන වෙනම ආරක්ෂිතව backup කරන්න. Backups Git තුළ තැබීමෙන් වළකින්න.
 - Content updates සඳහා [admin setup guide](ADMIN_SETUP.md) බලන්න. ඉදිරි code updates සඳහා development branch එක, `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd test`, `npm.cmd run build`, Preview සහ approval flow එක භාවිත කරන්න.
 - Phase 10 ලෙස performance optimization, advanced security audit සහ Lighthouse tests පසුව සිදු කළ යුතුයි.
+
+## V2.1 rollback
+
+Crimson Signal release එකට පෙර verified V2.0 Git reference එක `rollback/portfolio-v2.0-before-v2.1` (`62860ba`) යි. [V2.0 Vercel deployment](https://vercel.com/pasidu-dilshan-kariyawasams-projects/pasidu-dilshan/9e514ekweVyNks9T1jJn6cgidk77) එකෙන් Instant Rollback කළ හැකියි. Production environment variables සහ Supabase data V2.1 සඳහා වෙනස් කිරීමට අවශ්‍ය නැහැ.

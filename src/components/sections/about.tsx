@@ -17,8 +17,8 @@ export async function About() {
         <div className="profile-bento">
           <article className="surface profile-intro" data-reveal="rise">
             <h3>{profile.fullName}</h3>
-            {profile.availability?.en && <p><T si={profile.availability.si}>{profile.availability.en}</T></p>}
-            {profile.biography.map((paragraph) => <p key={paragraph.en}><T si={paragraph.si}>{paragraph.en}</T></p>)}
+            {profile.availability?.en && <p><T>{profile.availability.en}</T></p>}
+            {profile.biography.map((paragraph) => <p key={paragraph.en}><T>{paragraph.en}</T></p>)}
           </article>
           <article className="surface profile-academic" data-reveal="rise">
             <GraduationCap size={24} aria-hidden />

@@ -26,7 +26,7 @@ export async function Skills() {
             <BookOpen size={25} aria-hidden />
             <h3 id="learning-title"><T>{"Currently learning"}</T></h3>
           </div>
-          <ul>{learning.map((item) => <li key={item.id}><span><T si={item.title.si}>{item.title.en}</T></span><small><T>{item.status}</T></small></li>)}</ul>
+          <ul>{learning.map((item) => <li key={item.id}><span><T>{item.title.en}</T></span><small><T>{item.status}</T></small></li>)}</ul>
         </section>
       </div>
     </section>
