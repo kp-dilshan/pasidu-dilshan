@@ -8,6 +8,7 @@ import { education as originalEducation } from '@/data/education';
 import { certificates as originalCertificates } from '@/data/credentials';
 import { learning as originalLearning, resume as originalResume } from '@/data/resume';
 import { safeAsset } from '@/lib/admin-content';
+import { localCvFilename, localCvPath } from './local-cv';
 import type { Certificate, Education, LearningRecord, LocalizedText, Profile, Project, ResumeContent, Skill, SkillCategory, SocialLink } from '@/types/portfolio';
 
 type Row = Record<string, unknown>;
@@ -31,7 +32,12 @@ type SiteContent = {
   settings: typeof baseline.settings; unavailable: boolean;
 };
 export const loadPublicContent = cache(async (): Promise<SiteContent> => {
-  if (process.env.PORTFOLIO_CONTENT_SOURCE !== 'supabase') return baseline;
+  const localPdf = await localCvPath() ? {
+    viewUrl: '/resume/cv', downloadUrl: '/resume/cv?download', filename: localCvFilename,
+  } : undefined;
+  if (process.env.PORTFOLIO_CONTENT_SOURCE !== 'supabase') return {
+    ...baseline, resume: { ...originalResume, approvedPdf: localPdf },
+  };
   const unavailable: SiteContent = { ...baseline, projects: [], categories: [], webProjects: [], skills: [], education: [], certificates: [], learning: [], resume: emptyResume, unavailable: true };
   try {
     const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -143,10 +149,23 @@ export const loadPublicContent = cache(async (): Promise<SiteContent> => {
     const cv = object(settingsRows.find(({ id }) => id === 'cv')?.value);
     const pdf = link(cv.url);
     const filename = str(cv.filename, 'portfolio-cv.pdf').replace(/[^a-zA-Z0-9_.-]/g, '-') || 'portfolio-cv.pdf';
-    const cvUrl = /\/storage\/v1\/object\/public\/portfolio-public\//.test(pdf)
-      ? pdf + (pdf.includes('?') ? '&' : '?') + 'download=' + encodeURIComponent(filename) : pdf;
+    let managedPdf: ResumeContent['approvedPdf'];
+    if (pdf && /\.pdf(?:\?|$)/i.test(pdf)) {
+      if (/\/storage\/v1\/object\/public\/portfolio-public\//.test(pdf) && pdf.startsWith('https://')) {
+        const asset = new URL(pdf);
+        asset.searchParams.delete('download');
+        const viewUrl = asset.href;
+        asset.searchParams.set('download', filename);
+        managedPdf = { viewUrl, downloadUrl: asset.href, filename };
+      } else {
+        managedPdf = { viewUrl: pdf, downloadUrl: pdf, filename };
+      }
+    }
+    const project = object(summary.portfolioProject);
+    const portfolioProject = str(project.title) && str(project.description)
+      ? { title: str(project.title), description: str(project.description) } : undefined;
     const resume: ResumeContent = { summary: localized(summary.summary), skillIds: strings(summary.skillIds),
-      approvedPdf: pdf && /\.pdf(?:\?|$)/i.test(pdf) ? { url: cvUrl, filename } : undefined };
+      approvedPdf: localPdf ?? managedPdf, portfolioProject };
     const learning = rows(settingsRows.find(({ id }) => id === 'learning')?.value).map((entry): LearningRecord => ({
       id: str(entry.id), title: localized(entry.title), status: 'Currently Learning', skillId: str(entry.skillId) || undefined,
     })).filter((entry) => !entry.skillId || skillsSet.has(entry.skillId));

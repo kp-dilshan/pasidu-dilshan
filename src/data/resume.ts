@@ -9,7 +9,11 @@ export const learning: readonly LearningRecord[] = [
 ];
 
 export const resume: ResumeContent = {
-  summary: { en: 'Interested in practical engineering projects that combine electronics, automation and software. Areas of interest include embedded systems, IoT, PCB design and responsive web development.' },
+  summary: { en: 'I program microcontrollers and build web dashboards to control hardware. My interests include IoT, PLC programming and web design.' },
+  portfolioProject: {
+    title: 'Personal portfolio website',
+    description: 'Individual project. I built this searchable, responsive portfolio with Next.js and TypeScript. Contact inquiries are stored in Supabase for review in the admin dashboard.',
+  },
   skillIds: [
     'react', 'tailwind', 'responsive-web', 'html5', 'css3', 'javascript', 'git',
     'c-cpp', 'instrumentation', 'control-systems', 'iot', 'pcb-layout', 'solidworks', 'autocad',

@@ -139,6 +139,8 @@ export function recordDetails(table: AdminTable, id: string): { column: string; 
   ] };
   if (table === 'site_settings' && id === 'resume') return { column: 'value', fields: [
     { key: 'summary', label: 'Résumé summary', type: 'localized' }, { key: 'skillIds', label: 'Skill IDs (one per line)', type: 'lines' },
+    { key: 'portfolioProject.title', label: 'Portfolio project title' },
+    { key: 'portfolioProject.description', label: 'Portfolio project description', type: 'long' },
   ] };
   if (table === 'site_settings' && id === 'cv') return { column: 'value', fields: [
     { key: 'url', label: 'Approved PDF URL' }, { key: 'filename', label: 'Download filename' },

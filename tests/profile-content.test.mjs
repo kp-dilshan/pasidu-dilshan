@@ -32,11 +32,12 @@ test('skills and resume references resolve to unique approved records', () => {
   }
 });
 
-test('public academic data preserves five records and avoids an unverified completion date', () => {
+test('public academic data preserves five records and marks graduation as expected', () => {
   const university = education.find(({ id }) => id === 5);
+  assert.equal(education.length, 5);
   assert.equal(university?.title, profile.academic.degree);
   assert.equal(university?.status, 'Undergraduate');
-  assert.equal(university?.period, undefined);
+  assert.equal(university?.period, 'July 2025–Present · Expected graduation 2029');
   assert.equal(profile.academic.semesterSnapshot?.asOf, '2026-11');
   assert.match(education.find(({ id }) => id === 4)?.status, /last recorded as ongoing/i);
   assert.equal(skills.find(({ id }) => id === 'revit')?.status, undefined);

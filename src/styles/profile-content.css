@@ -108,14 +108,17 @@ details[open] > summary .skill-chevron { rotate: 180deg; }
 @media print {
   body:has(.resume-page) { background: white; color: black; }
   body:has(.resume-page) .skip-link, .resume-toolbar { display: none !important; }
-  .resume-page { page: resume-page; width: 100%; max-width: none; padding: 0; }
-  .resume-sheet { border: 0; border-radius: 0; background: white; color: black; margin: 0; padding: 0; font-size: 9.5pt; }
+  .resume-page.section-container { page: resume-page; width: 100%; max-width: none; padding: 0; margin: 0; }
+  .resume-sheet.surface { border: 0; border-radius: 0; box-shadow: none; background: white; color: black; margin: 0; padding: 0; font-size: 9.5pt; line-height: 1.4; }
   .resume-heading h1 { font-size: 26pt; }
   .resume-heading h1, .resume-content h2, .resume-content h3 { break-after: avoid; }
   .resume-heading > p, .resume-links, .resume-education li span, .resume-skills small, .resume-project p, .resume-learning { color: #252020; }
   .resume-links, .resume-heading > p { margin-top: 4px; }
   .resume-sheet a { color: black; }
-  .resume-links a, .resume-project a { min-height: auto; display: inline; }
+  .resume-links a { min-height: auto; display: inline; }
+  .resume-project a { display: none; }
+  .resume-project + .resume-project { margin-top: 7px; }
+  .resume-project h3 { font-size: 10pt; }
   .resume-content { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 20px; margin-top: 12px; }
   .resume-content section { border-color: #bbb; padding-top: 9px; }
   .resume-content h2 { font-size: 13pt; margin-bottom: 6px; }

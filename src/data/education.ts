@@ -54,6 +54,7 @@ export const education: readonly Education[] = [
   },
   {
     id: 5,
+    period: 'July 2025–Present · Expected graduation 2029',
     title: profile.academic.degree,
     institution: profile.academic.university,
     icon: 'GraduationCap',

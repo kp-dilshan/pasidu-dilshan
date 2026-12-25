@@ -10,12 +10,8 @@
 .smart-result { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; width: 100%; text-align: start; padding: 6px 10px; border-radius: 7px; }
 .smart-result svg { flex: none; }
 .smart-result[aria-selected="true"] { background: var(--surface-raised); color: var(--accent); }
-.digital-card { display: grid; grid-template-columns: minmax(125px, 230px) minmax(0, 1fr); gap: 22px; padding: clamp(16px, 4vw, 42px); align-items: center; overflow-wrap: anywhere; }
-.digital-card h2 { font-size: clamp(1.7rem, 4vw, 3rem); font-weight: 700; }
-.digital-card p, .digital-card .project-actions { margin-top: 9px; }
-.digital-portrait { width: 100%; height: auto; border-radius: var(--radius); background: var(--surface-raised); }
-.digital-qr img { background: white; border-radius: 8px; margin-bottom: 8px; }
-.digital-qr a { color: var(--accent); }
+.card-fallback { padding: clamp(16px, 4vw, 36px); overflow-wrap: anywhere; }
+.card-fallback .project-actions { margin-top: 14px; }
 .project-route h2 { font-weight: 650; }
 @media(max-width: 1120px) {
   .nav-links { display: none; }
@@ -25,7 +21,5 @@
 @media(max-width: 480px) {
   .nav-row .brand-name { display: none; }
   .nav-actions { gap: 4px; }
-  .digital-card { grid-template-columns: minmax(0,1fr); }
-  .digital-portrait { width: min(170px, 60%); }
 }
-@media print { .guide-launch, .smart-dialog { display: none !important; } }
+@media print { .guide-dock, .smart-dialog { display: none !important; } }

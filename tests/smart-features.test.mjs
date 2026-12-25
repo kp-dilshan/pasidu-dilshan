@@ -12,11 +12,14 @@ test('palette finds public projects, excludes retired projects', () => {
   assert.equal(searchCommands(commandEntries, 'switch language').length, 0);
 });
 
-test('vCard uses the production URL and public email only', () => {
+test('vCard uses the production URL and approved public contact details', () => {
   const contact=createVCard();
   assert.ok(contact.includes(`URL:${portfolioUrl}\r\n`));
   assert.match(contact,/EMAIL;TYPE=INTERNET:/);
-  assert.doesNotMatch(contact,/localhost|^TEL|^ADR/m);
+  assert.match(contact,/^TEL;TYPE=CELL:\+94756438176\r?$/m);
+  assert.match(contact,/^ORG:University of Colombo;Faculty of Technology\r?$/m);
+  assert.match(contact,/^X-SOCIALPROFILE;TYPE=github:https:\/\/github\.com\/kp-dilshan\r?$/m);
+  assert.doesNotMatch(contact,/localhost|^ADR/m);
 });
 
 test('only the supplied matching AWS IoT course is public', () => {

@@ -1,4 +1,5 @@
 import { T } from '@/components/ui/language';
+import { DownloadCv } from '@/components/ui/download-cv';
 import { ArrowDownRight, ArrowUpRight, CircuitBoard, CodeXml, FileText, GraduationCap, Palette } from 'lucide-react';
 import Link from 'next/link';
 import { SectionHeading } from '@/components/ui/section-heading';
@@ -45,7 +46,7 @@ export async function About() {
             <div>
               <h3><T>{"Professional résumé"}</T></h3>
               <Link className="button button-primary" href="/resume"><FileText size={17} aria-hidden /><T>{"View Resume"}</T><ArrowUpRight size={17} aria-hidden /></Link>
-              {resume.approvedPdf && <a className="button button-secondary" href={resume.approvedPdf.url} download={resume.approvedPdf.filename}><T>{"Download CV"}</T></a>}
+              <DownloadCv pdf={resume.approvedPdf} />
             </div>
           </article>
         </div>

@@ -1,5 +1,5 @@
 import { T } from '@/components/ui/language';
-import { ArrowUp, Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUp, ContactRound, Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import { Brand } from '@/components/ui/brand';
 import { loadPublicContent } from '@/server/public-content';
 import { sections } from '@/lib/navigation';
@@ -25,10 +25,10 @@ export async function Footer() {
             <h2 className="footer-label"><T>{"Quick Links"}</T></h2>
             <ul className="footer-links">
               {sections.map(({ id, label }) => <li key={id}><a href={`#${id}`}><T>{label}</T></a></li>)}
-              <li><Link href="/card"><T>Digital Business Card</T></Link></li>
               <li><Link href="/certificates"><T>Certificates</T></Link></li>
               <li><Link href="/github" prefetch={false}><T>GitHub Activity</T></Link></li>
             </ul>
+            <Link href="/card" className="button button-secondary mt-3"><ContactRound size={17} aria-hidden /><T>Digital Business Card</T></Link>
           </nav>
           <div>
             <h2 className="footer-label"><T>{"Contact Info"}</T></h2>

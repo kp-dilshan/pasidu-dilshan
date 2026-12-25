@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Kariyawasam;Pasidu;Dilshan;;
+FN:Pasidu Dilshan Kariyawasam
+ORG:University of Colombo;Faculty of Technology
+TITLE:Instrumentation & Automation Undergraduate
+TEL;TYPE=CELL:+94756438176
+EMAIL;TYPE=INTERNET,PREF:kariyawasampasidu@gmail.com
+ADR;TYPE=HOME:;;;Galle;;;Sri Lanka
+URL:https://pasidu-dilshan.vercel.app/
+X-SOCIALPROFILE;TYPE=linkedin:https://lk.linkedin.com/in/kariyawasam-pasi
+ du-3b7167338
+X-SOCIALPROFILE;TYPE=github:https://github.com/kp-dilshan
+NOTE:IoT\, PLC programming and web design
+END:VCARD

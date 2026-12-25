@@ -28,7 +28,7 @@ Secret variables දෙක Vercel හි **Sensitive** ලෙස සකසන්
 
 ## Preview verification සහ release
 
-Preview එකේ home/3D fallback, navigation, English/Sinhala, themes, galleries, media, certificates සහ mobile layout බලන්න. Temporary inquiry එකකින් save වීම verify කරන්න. Owner account එකෙන් sign in/out කර private admin access සහ draft/public content sync පරීක්ෂා කරන්න. Approved CV එකක් තිබේ නම් download කරන්න. Test එකෙන් සාදන records පමණක් ඉවත් කරන්න. මෙම Preview එක එකම Supabase project එක භාවිත කරන නිසා publish කරන test content managed public site එකටත් දිස් විය හැකියි.
+Preview එකේ home/3D fallback, navigation, English-only public UI, themes, galleries, media, certificates සහ mobile layout බලන්න. Temporary inquiry එකකින් save වීම verify කරන්න. Owner account එකෙන් sign in/out කර private admin access සහ draft/public content sync පරීක්ෂා කරන්න. Approved CV එකක් තිබේ නම් download කරන්න. Test එකෙන් සාදන records පමණක් ඉවත් කරන්න. මෙම Preview එක එකම Supabase project එක භාවිත කරන නිසා publish කරන test content managed public site එකටත් දිස් විය හැකියි.
 
 Preview pass වූ පසු URL එක, exact Git commit එක සහ checks සාරාංශය review කරන්න. Explicit approval ලැබුණු පසු පමණක් configured production branch එකට merge කර existing domain එකේ production deployment verify කරන්න.
 
@@ -43,3 +43,11 @@ Preview pass වූ පසු URL එක, exact Git commit එක සහ checks 
 ## V2.1 rollback
 
 Crimson Signal release එකට පෙර verified V2.0 Git reference එක `rollback/portfolio-v2.0-before-v2.1` (`62860ba`) යි. [V2.0 Vercel deployment](https://vercel.com/pasidu-dilshan-kariyawasams-projects/pasidu-dilshan/9e514ekweVyNks9T1jJn6cgidk77) එකෙන් Instant Rollback කළ හැකියි. Production environment variables සහ Supabase data V2.1 සඳහා වෙනස් කිරීමට අවශ්‍ය නැහැ.
+
+## V2.1 production release
+
+2026 දෙසැම්බර් 23 දින `2762f08104fec00a52e848365a288041641823f6` commit එක GitHub `main` වෙත fast-forward කර දැනට තිබෙන Vercel project එකෙන් release කළා. [Production deployment](https://vercel.com/pasidu-dilshan-kariyawasams-projects/pasidu-dilshan/5JFckTk4zNF2XTYfXAdUFh1DgxPP) එක `Ready` අතර [public domain](https://pasidu-dilshan.vercel.app/) එයට සම්බන්ධයි.
+
+[Protected Preview](https://pasidu-dilshan-163d0cgn7-pasidu-dilshan-kariyawasams-projects.vercel.app) එකත් එම commit එකෙන් `Ready` බව Vercel metadata හරහා තහවුරු කළා. Preview එක Vercel sign-in ඉල්ලා සිටි නිසා browser පරීක්ෂා public production domain එකේ කළා. Preview එකට අදාළ environment values feature branch එකට පමණක් එක් කළා.
+
+Production හි Supabase snapshot එකෙන් published projects 6ක්, skills 48ක් සහ certificate 1ක් තහවුරු කළා. Contact API එක `201` ලබාදුන් විට Supabase හි එක test inquiry එකක් `new` තත්ත්වයෙන් තිබුණා. පසුව එම record එක පමණක් ඉවත් කළා. Admin login page එක විවෘත වුණා. Sign-in වී නැති dashboard request එක login වෙත යොමු වූ අතර media request එක `403` ලබාදුන්නා. Owner account එකෙන් අලුතින් sign in/out කිරීම මෙම release එකේ පරීක්ෂා කළේ නැහැ.

@@ -115,5 +115,6 @@ export interface SocialLink {
 export interface ResumeContent {
   summary: LocalizedText;
   skillIds: readonly string[];
-  approvedPdf?: { url: string; filename: string };
+  approvedPdf?: { viewUrl: string; downloadUrl: string; filename: string };
+  portfolioProject?: { title: string; description: string };
 }

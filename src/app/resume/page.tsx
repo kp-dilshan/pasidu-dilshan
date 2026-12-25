@@ -2,9 +2,10 @@ import { T } from '@/components/ui/language';
 import { SearchButton } from '@/components/ui/portfolio-tools';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, FileText } from 'lucide-react';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { PrintResume } from '@/components/ui/print-resume';
+import { DownloadCv } from '@/components/ui/download-cv';
 import { loadPublicContent } from '@/server/public-content';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -29,7 +30,10 @@ export default async function ResumePage() {
           <ThemeToggle />
           <SearchButton />
           <PrintResume />
-          {resume.approvedPdf && <a className="button button-secondary" href={resume.approvedPdf.url} download={resume.approvedPdf.filename}><T>{"Download CV"}</T></a>}
+          {resume.approvedPdf && <a className="button button-secondary" href={resume.approvedPdf.viewUrl} target="_blank" rel="noopener noreferrer">
+            <FileText size={17} aria-hidden /><T>View CV</T>
+          </a>}
+          <DownloadCv pdf={resume.approvedPdf} />
         </div>
       </nav>
       <article className="surface resume-sheet">
@@ -61,13 +65,20 @@ export default async function ResumePage() {
             ))}</ul>
           </section>
           <section>
-            <h2><T>{"University projects"}</T></h2>
+            <h2><T>{resume.portfolioProject ? 'Selected projects' : 'University projects'}</T></h2>
             {universityProjects.map((project) => (
               <div className="resume-project" key={project.id}>
                 <h3>{project.title}</h3>
+                {project.sections?.filter(({ title }) => title === 'My contribution').map(({ title, text }) =>
+                  <p key={title}><T>{text}</T></p>
+                )}
                 <Link href={`/projects/${project.slug}`}><T>{"View project"}</T><ArrowUpRight size={15} aria-hidden /></Link>
               </div>
             ))}
+            {resume.portfolioProject && <div className="resume-project">
+              <h3><T>{resume.portfolioProject.title}</T></h3>
+              <p><T>{resume.portfolioProject.description}</T></p>
+            </div>}
           </section>
           <section>
             <h2><T>{"Current learning"}</T></h2>

@@ -1,4 +1,5 @@
 import { T } from '@/components/ui/language';
+import { DownloadCv } from '@/components/ui/download-cv';
 import { ArrowDown, Github, Linkedin } from 'lucide-react';
 import { HeroBackground } from '@/components/hero/hero-background';
 import { HeroMotion } from '@/components/hero/hero-motion';
@@ -25,7 +26,7 @@ function HeroTypography({ profile }: { profile: Profile }) {
 }
 
 export async function Hero() {
-  const { profile, socialLinks, settings } = await loadPublicContent();
+  const { profile, socialLinks, settings, resume } = await loadPublicContent();
   return (
       <HeroMotion>
       <HeroBackground />
@@ -40,6 +41,7 @@ export async function Hero() {
           <div className="cinematic-actions hero-reveal">
             <MagneticLink href="#projects" variant="primary">Explore My Work</MagneticLink>
             <MagneticLink href="#contact" variant="secondary">Let&apos;s Talk</MagneticLink>
+            <DownloadCv pdf={resume.approvedPdf} />
           </div>
           <div className="hero-socials" aria-label="Social links">
             {socialLinks.map(({ platform, url }) => {

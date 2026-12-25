@@ -45,6 +45,7 @@ export const projects: readonly ShowcaseProject[] = [
     cover: media(titan, 'front', 'TITANX team presenting the robot and its project display'),
     tags: ['Robotics', 'Embedded Systems', 'Automation'], relatedSkillIds: [], publication: 'public',
     sections: [
+      { title: 'My contribution', text: 'I was the sole programmer on the team. I wrote the Arduino firmware and built a web dashboard that switches the robot between autonomous and manual control.' },
       { title: 'Project objective', text: 'Explore how a robot can sense its environment, make movement decisions and drive itself in a sumo arena.' },
       { title: 'Build documentation', text: 'The photographs show the assembled TITANX robot, exposed wiring and chassis work. Opponent detection and boundary correction were design goals.' },
     ],
@@ -64,6 +65,7 @@ export const projects: readonly ShowcaseProject[] = [
       { title: 'Conversion principle', text: 'Successive approximation tests bits from most significant to least significant. A comparator evaluates the input against each trial reference to decide whether to keep the bit. This is the general principle.' },
       { title: 'Theoretical design values', text: 'Four bits provide 16 possible codes. For an ideal 5 V span the step is 5 ÷ 16 = 0.3125 V. The range and step are design values. The supplied notes contain no confirmed measurement table.' },
       { title: 'Build documentation', text: 'The gallery documents the breadboard setup, PCB layout and assembly, a meter connected to the board, and the enclosure display.' },
+      { title: 'My contribution', text: 'Individual project. I built the breadboard prototype, fabricated the PCB and fitted the board and display into an enclosure.' },
     ],
     gallery: [
       media(adc, 9, 'Breadboard setup with connected wires'),
@@ -86,6 +88,7 @@ export const projects: readonly ShowcaseProject[] = [
       { title: 'Project objective', text: 'Investigate signal generation with an NE555 circuit and observe its output with the actual test setup.' },
       { title: 'Operating principle', text: 'In a conventional astable 555 oscillator, resistors and a capacitor determine charge and discharge timing for a periodic output. The supplied notes describe this as a general principle. The operating mode and output measurements for this board are awaiting confirmation.' },
       { title: 'Build documentation', text: 'The gallery shows the board tracks, populated PCB and supplied schematic photograph.' },
+      { title: 'My contribution', text: 'Individual project. I drew the schematic, laid out and fabricated the PCB, and assembled the circuit and controls.' },
     ],
     gallery: [
       media(signal, 4, 'Photograph of the supplied signal generator circuit schematic'),
